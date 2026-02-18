@@ -1,0 +1,1018 @@
+   <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>HealthLink - Modern Health Platform</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind Config for Custom Colors & Animations -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            medicalGreen: "#0F3D3E",
+            clinicalWhite: "#F8FAFC",
+            aiBlue: "#1E3A8A",
+            premiumGold: "#D4AF37",
+            charcoalBlack: "#1A1A1A",
+            darkFuturistic: "#0B1A1C"
+          },
+          keyframes: {
+            fadeIn: {
+              "0%": { opacity: 0 },
+              "100%": { opacity: 1 }
+            },
+            slideUp: {
+              "0%": { transform: "translateY(40px)", opacity: 0 },
+              "100%": { transform: "translateY(0)", opacity: 1 }
+            },
+            zoomIn: {
+              "0%": { transform: "scale(0.5)", opacity: 0 },
+              "100%": { transform: "scale(1)", opacity: 1 }
+            },
+            glowPulse: {
+              "0%, 100%": { boxShadow: "0 0 10px #D4AF37" },
+              "50%": { boxShadow: "0 0 20px #D4AF37" }
+            },
+            float: {
+              "0%, 100%": { transform: "translateY(0px)" },
+              "50%": { transform: "translateY(-20px)" }
+            },
+            rotate: {
+              "0%": { transform: "rotate(0deg)" },
+              "100%": { transform: "rotate(360deg)" }
+            },
+            pulse: {
+              "0%, 100%": { transform: "scale(1)" },
+              "50%": { transform: "scale(1.05)" }
+            },
+            shimmer: {
+              "0%": { backgroundPosition: "-200% 0" },
+              "100%": { backgroundPosition: "200% 0" }
+            },
+            crazyIntro: {
+              "0%": { transform: "scale(0) rotate(-720deg)", opacity: 0 },
+              "50%": { transform: "scale(1.5) rotate(180deg)", opacity: 1 },
+              "75%": { transform: "scale(0.8) rotate(-90deg)" },
+              "100%": { transform: "scale(1) rotate(0deg)", opacity: 1 }
+            },
+            particleExplode: {
+              "0%": { transform: "scale(0)", opacity: 1 },
+              "100%": { transform: "scale(3)", opacity: 0 }
+            }
+          },
+          animation: {
+            fadeIn: "fadeIn 1.5s ease-in-out",
+            slideUp: "slideUp 1s ease-out",
+            zoomIn: "zoomIn 1.2s ease-out",
+            glowPulse: "glowPulse 2s infinite",
+            float: "float 3s ease-in-out infinite",
+            rotate: "rotate 20s linear infinite",
+            pulse: "pulse 2s ease-in-out infinite",
+            crazyIntro: "crazyIntro 2s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards",
+            particleExplode: "particleExplode 1s ease-out forwards"
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body { scroll-behavior: smooth; background: #0B1A1C; color: #F8FAFC; font-family: 'Poppins', sans-serif; }
+    
+    /* Particle canvas fill */
+    #particles-js { position: absolute; width: 100%; height: 100%; top:0; left:0; z-index:-1; }
+    
+    /* Glassmorphism card style */
+    .glass-card {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(212,175,55,0.3);
+    }
+    
+    /* Gradient text */
+    .gradient-text {
+      background: linear-gradient(135deg, #D4AF37, #F4D03F, #D4AF37);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 3s linear infinite;
+    }
+    
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0B1A1C; }
+    ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 4px; }
+    
+    /* FAQ accordion styles - Google Play Store style */
+    .faq-item { border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .faq-question { 
+      padding: 16px 0;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+    .faq-question:hover { color: #D4AF37; }
+    .faq-icon { 
+      transition: transform 0.3s ease;
+      font-size: 1.2rem;
+    }
+    .faq-item.active .faq-icon { transform: rotate(45deg); }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+    }
+    .faq-item.active .faq-answer {
+      max-height: 200px;
+      padding-bottom: 16px;
+    }
+    
+    /* Animated background */
+    .animated-bg {
+      background: linear-gradient(-45deg, #0B1A1C, #0F3D3E, #1E3A8A, #0B1A1C);
+      background-size: 400% 400%;
+      animation: gradient 15s ease infinite;
+    }
+    
+    @keyframes gradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    /* Hero gradient overlay */
+    .hero-overlay {
+      background: radial-gradient(ellipse at center, transparent 0%, #0B1A1C 100%);
+    }
+  </style>
+</head>
+<body class="relative font-sans">
+
+<!-- =================== CRAZY INTRO ANIMATION =================== -->
+<div id="introScreen" class="fixed inset-0 flex items-center justify-center bg-medicalGreen z-50 overflow-hidden">
+  <!-- Particle rings -->
+  <div class="absolute inset-0 flex items-center justify-center">
+    <div class="w-64 h-64 border-4 border-premiumGold rounded-full animate-rotate" style="border-top-color: transparent; border-bottom-color: transparent;"></div>
+    <div class="absolute w-48 h-48 border-4 border-white rounded-full animate-rotate" style="border-left-color: transparent; border-right-color: transparent; animation-direction: reverse; animation-duration: 15s;"></div>
+    <div class="absolute w-80 h-80 border-2 border-premiumGold rounded-full animate-pulse" style="opacity: 0.5;"></div>
+  </div>
+  
+  <!-- Logo with crazy animation -->
+  <div class="relative z-10">
+    <img src="{{ url_for('static', filename='logo.png') }}" class="w-32 animate-crazyIntro" alt="HealthLink Logo">
+  </div>
+  
+  <!-- Exploding particles -->
+  <div class="absolute inset-0">
+    <div class="absolute top-1/2 left-1/2 w-2 h-2 bg-premiumGold rounded-full animate-particleExplode" style="animation-delay: 0s;"></div>
+    <div class="absolute top-1/2 left-1/2 w-3 h-3 bg-white rounded-full animate-particleExplode" style="animation-delay: 0.2s;"></div>
+    <div class="absolute top-1/2 left-1/2 w-2 h-2 bg-premiumGold rounded-full animate-particleExplode" style="animation-delay: 0.4s;"></div>
+    <div class="absolute top-1/2 left-1/2 w-2 h-2 bg-white rounded-full animate-particleExplode" style="animation-delay: 0.6s;"></div>
+    <div class="absolute top-1/2 left-1/2 w-3 h-3 bg-premiumGold rounded-full animate-particleExplode" style="animation-delay: 0.8s;"></div>
+  </div>
+  
+  <!-- Loading text -->
+  <div class="absolute bottom-20 text-white text-lg animate-pulse">
+    <span>Loading</span><span class="animate-ping">...</span>
+  </div>
+</div>
+<script>
+  window.onload = function() {
+    setTimeout(() => { 
+      document.getElementById('introScreen').style.opacity = '0';
+      document.getElementById('introScreen').style.transition = 'opacity 0.5s ease';
+      setTimeout(() => { document.getElementById('introScreen').style.display = 'none'; }, 500);
+    }, 3500);
+  };
+</script>
+
+<!-- =================== NAVBAR =================== -->
+<nav class="fixed w-full z-40 bg-medicalGreen/95 backdrop-blur-md shadow-lg">
+  <div class="max-w-7xl mx-auto flex justify-between items-center p-4">
+    <div class="flex items-center space-x-3">
+      <img src="{{ url_for('static', filename='logo.png') }}" class="w-10 h-10 rounded-lg">
+      <h1 class="text-xl font-bold gradient-text">HealthLink</h1>
+    </div>
+    <div class="hidden md:flex space-x-6 items-center">
+      <a href="#problem" class="hover:text-premiumGold transition font-medium">Problem</a>
+      <a href="#solution" class="hover:text-premiumGold transition font-medium">Solution</a>
+      <a href="#features" class="hover:text-premiumGold transition font-medium">Features</a>
+      <a href="#testimonials" class="hover:text-premiumGold transition font-medium">Testimonials</a>
+      <a href="#faq" class="hover:text-premiumGold transition font-medium">FAQ</a>
+      <a href="#contact" class="hover:text-premiumGold transition font-medium">Contact</a>
+    </div>
+    <div class="md:hidden">
+      <button id="menuButton" class="focus:outline-none">
+        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+            d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="hidden md:hidden bg-medicalGreen">
+    <a href="#problem" class="block px-4 py-3 hover:bg-aiBlue transition">Problem</a>
+    <a href="#solution" class="block px-4 py-3 hover:bg-aiBlue transition">Solution</a>
+    <a href="#features" class="block px-4 py-3 hover:bg-aiBlue transition">Features</a>
+    <a href="#testimonials" class="block px-4 py-3 hover:bg-aiBlue transition">Testimonials</a>
+    <a href="#faq" class="block px-4 py-3 hover:bg-aiBlue transition">FAQ</a>
+    <a href="#contact" class="block px-4 py-3 hover:bg-aiBlue transition">Contact</a>
+  </div>
+</nav>
+<script>
+  const menuButton = document.getElementById('menuButton');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuButton.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+  });
+</script>
+
+<div class="pt-28"></div>
+
+<!-- =================== HERO SECTION WITH PARTICLES =================== -->
+<div id="particles-js"></div>
+<section class="relative flex flex-col items-center justify-center text-center h-screen px-6 overflow-hidden animated-bg">
+  <div class="hero-overlay absolute inset-0"></div>
+  <div class="relative z-10">
+    <div class="mb-4 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-premiumGold/30">
+      <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+      <span class="text-sm text-gray-200">Trusted by 50,000+ Users</span>
+    </div>
+    <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 animate-slideUp">
+      Your Health, <span class="gradient-text">Connected</span>
+    </h1>
+    <p class="max-w-3xl text-gray-200 text-lg md:text-xl mb-8 animate-fadeIn">
+      Connect with verified medical professionals in a secure, intelligent environment. 
+      Get AI-powered health insights and join a trusted community dedicated to better health.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center animate-slideUp" style="animation-delay: 0.3s;">
+      <button class="bg-premiumGold px-10 py-4 rounded-lg text-charcoalBlack font-bold hover:bg-white hover:scale-105 transition transform">
+        <i class="fas fa-user-plus mr-2"></i>Get Started Free
+      </button>
+<button id="watchDemoBtn" class="border-2 border-white px-10 py-4 rounded-lg text-white font-bold hover:bg-white/10 transition">
+        <i class="fas fa-play mr-2"></i>Watch Demo
+      </button>
+    </div>
+    
+    <!-- Stats -->
+    <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8 animate-fadeIn" style="animation-delay: 0.5s;">
+      <div>
+        <div class="text-3xl font-bold gradient-text">50K+</div>
+        <div class="text-gray-400">Active Users</div>
+      </div>
+      <div>
+        <div class="text-3xl font-bold gradient-text">2,000+</div>
+        <div class="text-gray-400">Verified Doctors</div>
+      </div>
+      <div>
+        <div class="text-3xl font-bold gradient-text">100K+</div>
+        <div class="text-gray-400">Health Posts</div>
+      </div>
+      <div>
+        <div class="text-3xl font-bold gradient-text">4.9</div>
+        <div class="text-gray-400">App Rating</div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+    </svg>
+  </div>
+</section>
+
+<!-- =================== PROBLEM =================== -->
+<section id="problem" class="py-24 px-6 bg-darkFuturistic">
+  <div class="max-w-6xl mx-auto">
+    <h2 class="text-4xl md:text-5xl font-bold text-center mb-4 animate-slideUp">
+      <span class="gradient-text">The Problem</span>
+    </h2>
+    <p class="text-gray-400 text-center max-w-2xl mx-auto mb-16">
+      Understanding the challenges in today's healthcare landscape
+    </p>
+    <div class="grid md:grid-cols-2 gap-10 items-center">
+      <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?w=600&h=400&fit=crop" class="rounded-2xl shadow-2xl animate-zoomIn" alt="Healthcare Problem">
+      <div class="animate-slideUp space-y-6 text-gray-200">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-full bg-red-500/20 flex items-center justify-center flex-shrink-0">
+            <i class="fas fa-exclamation-triangle text-red-500"></i>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-white mb-2">Misinformation Spread</h3>
+            <p class="text-gray-400">Millions rely on unreliable online health advice for serious concerns, leading to dangerous decisions.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-full bg-red-500/20 flex items-center justify-center flex-shrink-0">
+            <i class="fas fa-user-md text-red-500"></i>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-white mb-2">Limited Access to Doctors</h3>
+            <p class="text-gray-400">Patients struggle to connect with verified medical professionals in a timely manner.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-full bg-red-500/20 flex items-center justify-center flex-shrink-0">
+            <i class="fas fa-clock text-red-500"></i>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-white mb-2">Time-Consuming Process</h3>
+            <p class="text-gray-400">Traditional healthcare access requires long wait times and complicated procedures.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== SOLUTION =================== -->
+<section id="solution" class="py-24 px-6 bg-gray-900">
+  <div class="max-w-6xl mx-auto text-center">
+    <h2 class="text-4xl md:text-5xl font-bold mb-4 animate-slideUp">
+      <span class="gradient-text">Our Solution</span>
+    </h2>
+    <p class="text-gray-400 text-center max-w-2xl mx-auto mb-16">
+      How HealthLink is transforming healthcare connectivity
+    </p>
+    <div class="grid md:grid-cols-2 gap-10 items-center">
+      <div class="order-2 md:order-1 space-y-6 text-gray-200 animate-slideUp">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-full bg-premiumGold/20 flex items-center justify-center flex-shrink-0">
+            <i class="fas fa-shield-alt text-premiumGold"></i>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-white mb-2">Verified Medical Network</h3>
+            <p class="text-gray-400">Connect directly with licensed, verified healthcare professionals who can provide reliable advice.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-full bg-premiumGold/20 flex items-center justify-center flex-shrink-0">
+            <i class="fas fa-robot text-premiumGold"></i>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-white mb-2">Smart Health Assistance</h3>
+            <p class="text-gray-400">AI-powered tools help you understand symptoms, find relevant information, and know when to see a doctor.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-full bg-premiumGold/20 flex items-center justify-center flex-shrink-0">
+            <i class="fas fa-users text-premiumGold"></i>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-white mb-2">Trusted Community</h3>
+            <p class="text-gray-400">Join a community of health-conscious individuals sharing experiences and supporting each other.</p>
+          </div>
+        </div>
+      </div>
+      <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&h=400&fit=crop" class="rounded-2xl shadow-2xl animate-zoomIn order-1 md:order-2" alt="Healthcare Solution">
+    </div>
+  </div>
+</section>
+
+<!-- =================== DETAILED FEATURES =================== -->
+<section class="py-24 px-6 bg-darkFuturistic">
+  <div class="max-w-6xl mx-auto text-center space-y-10">
+    <h2 class="text-4xl md:text-5xl font-bold animate-slideUp">
+      <span class="gradient-text">Why HealthLink Works</span>
+    </h2>
+    <p class="text-gray-400 max-w-2xl mx-auto">
+      A comprehensive platform designed to address modern healthcare challenges
+    </p>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="glass-card p-8 rounded-2xl hover:scale-105 hover:border-premiumGold transition-all duration-300 animate-fadeIn">
+        <div class="w-16 h-16 rounded-full bg-premiumGold/20 flex items-center justify-center mx-auto mb-6">
+          <i class="fas fa-user-check text-3xl text-premiumGold"></i>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-3">Verified Doctors</h3>
+        <p class="text-gray-400">All medical professionals undergo rigorous verification including license checks, credentials validation, and identity verification to ensure authenticity.</p>
+      </div>
+      <div class="glass-card p-8 rounded-2xl hover:scale-105 hover:border-premiumGold transition-all duration-300 animate-fadeIn" style="animation-delay: 0.1s;">
+        <div class="w-16 h-16 rounded-full bg-premiumGold/20 flex items-center justify-center mx-auto mb-6">
+          <i class="fas fa-brain text-3xl text-premiumGold"></i>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-3">Smart Assistance</h3>
+        <p class="text-gray-400">AI provides instant health information, explains medical terms in simple language, and helps you understand when professional care is needed.</p>
+      </div>
+      <div class="glass-card p-8 rounded-2xl hover:scale-105 hover:border-premiumGold transition-all duration-300 animate-fadeIn" style="animation-delay: 0.2s;">
+        <div class="w-16 h-16 rounded-full bg-premiumGold/20 flex items-center justify-center mx-auto mb-6">
+          <i class="fas fa-shield-virus text-3xl text-premiumGold"></i>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-3">Community Safety</h3>
+        <p class="text-gray-400">Advanced misinformation detection, reporting systems, and admin moderation keep the community safe and reliable.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== WHY JOIN =================== -->
+<section class="py-24 px-6 bg-gray-900 text-center">
+  <div class="max-w-6xl mx-auto">
+    <h2 class="text-4xl md:text-5xl font-bold mb-4 animate-slideUp">
+      <span class="gradient-text">Why Join HealthLink?</span>
+    </h2>
+    <p class="text-gray-400 mb-16 max-w-2xl mx-auto">
+      Experience healthcare the way it should be - connected, informed, and accessible
+    </p>
+    <div class="grid md:grid-cols-2 gap-10 items-center">
+      <div class="space-y-6 animate-fadeIn">
+        <div class="glass-card p-6 rounded-xl flex items-center gap-4">
+          <div class="w-12 h-12 rounded-full bg-green-500/20 flex items-center justify-center">
+            <i class="fas fa-check text-green-500"></i>
+          </div>
+          <div class="text-left">
+            <h4 class="font-bold text-white">Access to Verified Professionals</h4>
+            <p class="text-gray-400 text-sm">Connect with licensed doctors across various specialties</p>
+          </div>
+        </div>
+        <div class="glass-card p-6 rounded-xl flex items-center gap-4">
+          <div class="w-12 h-12 rounded-full bg-green-500/20 flex items-center justify-center">
+            <i class="fas fa-check text-green-500"></i>
+          </div>
+          <div class="text-left">
+            <h4 class="font-bold text-white">Instant Health Guidance</h4>
+            <p class="text-gray-400 text-sm">Get quick answers to your health questions anytime</p>
+          </div>
+        </div>
+        <div class="glass-card p-6 rounded-xl flex items-center gap-4">
+          <div class="w-12 h-12 rounded-full bg-green-500/20 flex items-center justify-center">
+            <i class="fas fa-check text-green-500"></i>
+          </div>
+          <div class="text-left">
+            <h4 class="font-bold text-white">Personalized Health Feed</h4>
+            <p class="text-gray-400 text-sm">Content tailored to your health interests and needs</p>
+          </div>
+        </div>
+        <div class="glass-card p-6 rounded-xl flex items-center gap-4">
+          <div class="w-12 h-12 rounded-full bg-green-500/20 flex items-center justify-center">
+            <i class="fas fa-check text-green-500"></i>
+          </div>
+          <div class="text-left">
+            <h4 class="font-bold text-white">Private Messaging</h4>
+            <p class="text-gray-400 text-sm">Secure doctor-patient communication channels</p>
+          </div>
+        </div>
+        <div class="glass-card p-6 rounded-xl flex items-center gap-4">
+          <div class="w-12 h-12 rounded-full bg-green-500/20 flex items-center justify-center">
+            <i class="fas fa-check text-green-500"></i>
+          </div>
+          <div class="text-left">
+            <h4 class="font-bold text-white">Health Community</h4>
+            <p class="text-gray-400 text-sm">Connect with others sharing similar health journeys</p>
+          </div>
+        </div>
+      </div>
+      <img src="https://images.unsplash.com/photo-1559757175-5700dde675bc?w=600&h=500&fit=crop" class="rounded-2xl shadow-2xl animate-zoomIn" alt="Why Join HealthLink">
+    </div>
+  </div>
+</section>
+
+<!-- =================== FEATURES (10 Total) =================== -->
+<section id="features" class="py-24 px-6 bg-darkFuturistic">
+  <div class="max-w-7xl mx-auto text-center">
+    <h2 class="text-4xl md:text-5xl font-bold mb-4 animate-slideUp">
+      <span class="gradient-text">Powerful Features</span>
+    </h2>
+    <p class="text-gray-400 mb-16 max-w-2xl mx-auto">
+      Everything you need for better health management in one platform
+    </p>
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Feature 1 -->
+      <div class="glass-card p-6 rounded-2xl hover:scale-105 hover:border-premiumGold transition-all duration-300 animate-fadeIn">
+        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-premiumGold to-yellow-600 flex items-center justify-center mx-auto mb-4">
+          <i class="fas fa-user-md text-2xl text-charcoalBlack"></i>
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2">Verified Doctors</h3>
+        <p class="text-gray-400 text-sm">Connect with licensed, verified medical professionals. All doctors are vetted for authenticity.</p>
+      </div>
+      
+      <!-- Feature 2 -->
+      <div class="glass-card p-6 rounded-2xl hover:scale-105 hover:border-premiumGold transition-all duration-300 animate-fadeIn" style="animation-delay: 0.1s;">
+        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-500 to-aiBlue flex items-center justify-center mx-auto mb-4">
+          <i class="fas fa-robot text-2xl text-white"></i>
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2">Smart Health Assistant</h3>
+        <p class="text-gray-400 text-sm">AI-powered assistant answers health questions, explains conditions, and provides guidance.</p>
+      </div>
+      
+      <!-- Feature 3 -->
+      <div class="glass-card p-6 rounded-2xl hover:scale-105 hover:border-premiumGold transition-all duration-300 animate-fadeIn" style="animation-delay: 0.2s;">
+        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-red-500 to-red-700 flex items-center justify-center mx-auto mb-4">
+          <i class="fas fa-shield-alt text-2xl text-white"></i>
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2">Misinformation Detection</h3>
+        <p class="text-gray-400 text-sm">AI scans posts to detect and flag harmful medical claims before publication.</p>
+      </div>
+      
+      <!-- Feature 4 -->
+      <div class="glass-card p-6 rounded-2xl hover:scale-105 hover:border-premiumGold transition-all duration-300 animate-fadeIn" style="animation-delay: 0.3s;">
+        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-500 to-purple-700 flex items-center justify-center mx-auto mb-4">
+          <i class="fas fa-bullseye text-2xl text-white"></i>
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2">Personalized Feeds</h3>
+        <p class="text-gray-400 text-sm">AI recommends posts, doctors, and content based on your health interests.</p>
+      </div>
+      
+      <!-- Feature 5 -->
+      <div class="glass-card p-6 rounded-2xl hover:scale-105 hover:border-premiumGold transition-all duration-300 animate-fadeIn" style="animation-delay: 0.4s;">
+        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-green-500 to-green-700 flex items-center justify-center mx-auto mb-4">
+          <i class="fas fa-comments text-2xl text-white"></i>
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2">Community Discussions</h3>
+        <p class="text-gray-400 text-sm">Share experiences, ask questions, and engage with health-conscious individuals.</p>
+      </div>
+      
+      <!-- Feature 6 -->
+      <div class="glass-card p-6 rounded-2xl hover:scale-105 hover:border-premiumGold transition-all duration-300 animate-fadeIn" style="animation-delay: 0.5s;">
+        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-orange-500 to-orange-700 flex items-center justify-center mx-auto mb-4">
+          <i class="fas fa-envelope text-2xl text-white"></i>
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2">Private Messaging</h3>
+        <p class="text-gray-400 text-sm">Secure doctor-patient chat for confidential health consultations.</p>
+      </div>
+      
+      <!-- Feature 7 -->
+      <div class="glass-card p-6 rounded-2xl hover:scale-105 hover:border-premiumGold transition-all duration-300 animate-fadeIn" style="animation-delay: 0.6s;">
+        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-pink-500 to-pink-700 flex items-center justify-center mx-auto mb-4">
+          <i class="fas fa-image text-2xl text-white"></i>
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2">Rich Media Posts</h3>
+        <p class="text-gray-400 text-sm">Share health tips via text, images, and short videos with your community.</p>
+      </div>
+      
+      <!-- Feature 8 -->
+      <div class="glass-card p-6 rounded-2xl hover:scale-105 hover:border-premiumGold transition-all duration-300 animate-fadeIn" style="animation-delay: 0.7s;">
+        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-teal-500 to-teal-700 flex items-center justify-center mx-auto mb-4">
+          <i class="fas fa-book-medical text-2xl text-white"></i>
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2">Health Categories</h3>
+        <p class="text-gray-400 text-sm">Organized content by health topics - nutrition, fitness, mental health, and more.</p>
+      </div>
+      
+      <!-- Feature 9 -->
+      <div class="glass-card p-6 rounded-2xl hover:scale-105 hover:border-premiumGold transition-all duration-300 animate-fadeIn" style="animation-delay: 0.8s;">
+        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-indigo-500 to-indigo-700 flex items-center justify-center mx-auto mb-4">
+          <i class="fas fa-chart-line text-2xl text-white"></i>
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2">Analytics Dashboard</h3>
+        <p class="text-gray-400 text-sm">Track your health engagement, followers, and content performance.</p>
+      </div>
+      
+      <!-- Feature 10 -->
+      <div class="glass-card p-6 rounded-2xl hover:scale-105 hover:border-premiumGold transition-all duration-300 animate-fadeIn" style="animation-delay: 0.9s;">
+        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-cyan-500 to-cyan-700 flex items-center justify-center mx-auto mb-4">
+          <i class="fas fa-bell text-2xl text-white"></i>
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2">Smart Notifications</h3>
+        <p class="text-gray-400 text-sm">Stay updated with personalized alerts for health tips and doctor responses.</p>
+      </div>
+    </div>
+    <button class="mt-12 bg-premiumGold px-10 py-4 rounded-lg text-charcoalBlack font-bold hover:bg-white hover:scale-105 transition transform animate-glowPulse">
+      <i class="fas fa-rocket mr-2"></i>Explore All Features
+    </button>
+  </div>
+</section>
+
+<!-- =================== TESTIMONIALS (9 with images) =================== -->
+<section id="testimonials" class="py-24 px-6 bg-gray-900 text-center">
+  <div class="max-w-7xl mx-auto">
+    <h2 class="text-4xl md:text-5xl font-bold mb-4 animate-slideUp">
+      <span class="gradient-text">Testimonials</span>
+    </h2>
+    <p class="text-gray-400 mb-16 max-w-2xl mx-auto">
+      See what our community says about HealthLink
+    </p>
+    <div class="grid md:grid-cols-3 gap-8">
+      <!-- Testimonial 1 -->
+      <div class="glass-card p-6 rounded-2xl hover:scale-105 transition-all duration-300 animate-fadeIn">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" class="w-20 h-20 rounded-full mx-auto mb-4 border-4 border-premiumGold" alt="User">
+        <p class="text-gray-300 italic mb-4">"HealthLink connected me with a verified doctor within minutes. The consultation was professional and helpful!"</p>
+        <h4 class="font-bold text-premiumGold">Michael Chen</h4>
+        <p class="text-gray-500 text-sm">Patient</p>
+        <div class="mt-2 text-premiumGold">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+      </div>
+      
+      <!-- Testimonial 2 -->
+      <div class="glass-card p-6 rounded-2xl hover:scale-105 transition-all duration-300 animate-fadeIn" style="animation-delay: 0.1s;">
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face" class="w-20 h-20 rounded-full mx-auto mb-4 border-4 border-premiumGold" alt="User">
+        <p class="text-gray-300 italic mb-4">"As a doctor, HealthLink helps me reach patients who truly need guidance. The verification process is excellent."</p>
+        <h4 class="font-bold text-premiumGold">Dr. Sarah Johnson</h4>
+        <p class="text-gray-500 text-sm">Cardiologist</p>
+        <div class="mt-2 text-premiumGold">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+      </div>
+      
+      <!-- Testimonial 3 -->
+      <div class="glass-card p-6 rounded-2xl hover:scale-105 transition-all duration-300 animate-fadeIn" style="animation-delay: 0.2s;">
+        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=face" class="w-20 h-20 rounded-full mx-auto mb-4 border-4 border-premiumGold" alt="User">
+        <p class="text-gray-300 italic mb-4">"The AI health assistant helped me understand my symptoms and guided me to see a specialist in time."</p>
+        <h4 class="font-bold text-premiumGold">David Williams</h4>
+        <p class="text-gray-500 text-sm">Patient</p>
+        <div class="mt-2 text-premiumGold">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+        </div>
+      </div>
+      
+      <!-- Testimonial 4 -->
+      <div class="glass-card p-6 rounded-2xl hover:scale-105 transition-all duration-300 animate-fadeIn" style="animation-delay: 0.3s;">
+        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face" class="w-20 h-20 rounded-full mx-auto mb-4 border-4 border-premiumGold" alt="User">
+        <p class="text-gray-300 italic mb-4">"Finally, a platform that fights health misinformation effectively. My patients are much better informed now."</p>
+        <h4 class="font-bold text-premiumGold">Dr. Emily Roberts</h4>
+        <p class="text-gray-500 text-sm">Family Physician</p>
+        <div class="mt-2 text-premiumGold">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+      </div>
+      
+      <!-- Testimonial 5 -->
+      <div class="glass-card p-6 rounded-2xl hover:scale-105 transition-all duration-300 animate-fadeIn" style="animation-delay: 0.4s;">
+        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face" class="w-20 h-20 rounded-full mx-auto mb-4 border-4 border-premiumGold" alt="User">
+        <p class="text-gray-300 italic mb-4">"The community aspect is amazing. I've learned so much from others sharing their health journeys."</p>
+        <h4 class="font-bold text-premiumGold">James Thompson</h4>
+        <p class="text-gray-500 text-sm">Patient</p>
+        <div class="mt-2 text-premiumGold">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+      </div>
+      
+      <!-- Testimonial 6 -->
+      <div class="glass-card p-6 rounded-2xl hover:scale-105 transition-all duration-300 animate-fadeIn" style="animation-delay: 0.5s;">
+        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop&crop=face" class="w-20 h-20 rounded-full mx-auto mb-4 border-4 border-premiumGold" alt="User">
+        <p class="text-gray-300 italic mb-4">"HealthLink's privacy features give me confidence to discuss sensitive health issues with my doctor."</p>
+        <h4 class="font-bold text-premiumGold">Lisa Anderson</h4>
+        <p class="text-gray-500 text-sm">Patient</p>
+        <div class="mt-2 text-premiumGold">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+      </div>
+      
+      <!-- Testimonial 7 -->
+      <div class="glass-card p-6 rounded-2xl hover:scale-105 transition-all duration-300 animate-fadeIn" style="animation-delay: 0.6s;">
+        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&h=100&fit=crop&crop=face" class="w-20 h-20 rounded-full mx-auto mb-4 border-4 border-premiumGold" alt="User">
+        <p class="text-gray-300 italic mb-4">"The personalized health feed recommends exactly what I need to know based on my interests."</p>
+        <h4 class="font-bold text-premiumGold">Robert Garcia</h4>
+        <p class="text-gray-500 text-sm">Health Enthusiast</p>
+        <div class="mt-2 text-premiumGold">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+        </div>
+      </div>
+      
+      <!-- Testimonial 8 -->
+      <div class="glass-card p-6 rounded-2xl hover:scale-105 transition-all duration-300 animate-fadeIn" style="animation-delay: 0.7s;">
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=face" class="w-20 h-20 rounded-full mx-auto mb-4 border-4 border-premiumGold" alt="User">
+        <p class="text-gray-300 italic mb-4">"As a specialist, I've built a great practice through HealthLink. The verification badge adds credibility."</p>
+        <h4 class="font-bold text-premiumGold">Dr. Amanda White</h4>
+        <p class="text-gray-500 text-sm">Dermatologist</p>
+        <div class="mt-2 text-premiumGold">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+      </div>
+      
+      <!-- Testimonial 9 -->
+      <div class="glass-card p-6 rounded-2xl hover:scale-105 transition-all duration-300 animate-fadeIn" style="animation-delay: 0.8s;">
+        <img src="https://images.unsplash.com/photo-1507591064344-4c6ce005b128?w=100&h=100&fit=crop&crop=face" class="w-20 h-20 rounded-full mx-auto mb-4 border-4 border-premiumGold" alt="User">
+        <p class="text-gray-300 italic mb-4">"HealthLink helped me find the right specialist for my chronic condition. Truly life-changing!"</p>
+        <h4 class="font-bold text-premiumGold">Patricia Martinez</h4>
+        <p class="text-gray-500 text-sm">Patient</p>
+        <div class="mt-2 text-premiumGold">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== FAQ (8 Items - Google Play Store Style) =================== -->
+<section id="faq" class="py-24 px-6 bg-darkFuturistic">
+  <div class="max-w-4xl mx-auto">
+    <h2 class="text-4xl md:text-5xl font-bold text-center mb-4 animate-slideUp">
+      <span class="gradient-text">FAQ</span>
+    </h2>
+    <p class="text-gray-400 text-center mb-16 max-w-2xl mx-auto">
+      Frequently asked questions about HealthLink
+    </p>
+    
+    <!-- FAQ Item 1 -->
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span class="font-semibold text-lg">Is HealthLink free to use?</span>
+        <i class="fas fa-plus faq-icon text-premiumGold"></i>
+      </div>
+      <div class="faq-answer">
+        <p class="text-gray-300">Yes, HealthLink is completely free for patients. Doctors can choose to upgrade to a premium plan for additional features and visibility.</p>
+      </div>
+    </div>
+    
+    <!-- FAQ Item 2 -->
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span class="font-semibold text-lg">How are doctors verified on HealthLink?</span>
+        <i class="fas fa-plus faq-icon text-premiumGold"></i>
+      </div>
+      <div class="faq-answer">
+        <p class="text-gray-300">All doctors must submit their medical license, credentials, and identity documents. Our verification team reviews each application thoroughly before granting verification badges.</p>
+      </div>
+    </div>
+    
+    <!-- FAQ Item 3 -->
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span class="font-semibold text-lg">Is my health data secure?</span>
+        <i class="fas fa-plus faq-icon text-premiumGold"></i>
+      </div>
+      <div class="faq-answer">
+        <p class="text-gray-300">Absolutely. We use industry-standard encryption to protect all your personal and health information. Your data is never shared without your explicit consent.</p>
+      </div>
+    </div>
+    
+    <!-- FAQ Item 4 -->
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span class="font-semibold text-lg">Can I get a diagnosis from the AI assistant?</span>
+        <i class="fas fa-plus faq-icon text-premiumGold"></i>
+      </div>
+      <div class="faq-answer">
+        <p class="text-gray-300">No. The AI assistant provides general health information and suggestions but never replaces professional medical diagnosis. Always consult a doctor for medical concerns.</p>
+      </div>
+    </div>
+    
+    <!-- FAQ Item 5 -->
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span class="font-semibold text-lg">How do I report misinformation?</span>
+        <i class="fas fa-plus faq-icon text-premiumGold"></i>
+      </div>
+      <div class="faq-answer">
+        <p class="text-gray-300">Each post has a report button. Our moderation team and AI systems review all reports promptly. We take misinformation very seriously.</p>
+      </div>
+    </div>
+    
+    <!-- FAQ Item 6 -->
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span class="font-semibold text-lg">Can I message doctors directly?</span>
+        <i class="fas fa-plus faq-icon text-premiumGold"></i>
+      </div>
+      <div class="faq-answer">
+        <p class="text-gray-300">Yes, you can send private messages to any verified doctor on the platform. Doctors may charge a consultation fee for detailed medical advice.</p>
+      </div>
+    </div>
+    
+    <!-- FAQ Item 7 -->
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span class="font-semibold text-lg">What specialties do your doctors cover?</span>
+        <i class="fas fa-plus faq-icon text-premiumGold"></i>
+      </div>
+      <div class="faq-answer">
+        <p class="text-gray-300">HealthLink features doctors from over 50 specialties including cardiology, dermatology, neurology, pediatrics, mental health, and many more.</p>
+      </div>
+    </div>
+    
+    <!-- FAQ Item 8 -->
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span class="font-semibold text-lg">How do I become a verified doctor?</span>
+        <i class="fas fa-plus faq-icon text-premiumGold"></i>
+      </div>
+      <div class="faq-answer">
+        <p class="text-gray-300">Sign up as a doctor, complete your profile, and submit your medical credentials. Our verification team typically processes applications within 48 hours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+function toggleFaq(element) {
+  const parent = element.parentElement;
+  parent.classList.toggle('active');
+}
+</script>
+
+<!-- =================== CONTACT =================== -->
+<section id="contact" class="py-24 px-6 bg-gray-900">
+  <div class="max-w-4xl mx-auto text-center">
+    <h2 class="text-4xl md:text-5xl font-bold mb-4 animate-slideUp">
+      <span class="gradient-text">Contact Us</span>
+    </h2>
+    <p class="text-gray-400 mb-16 max-w-2xl mx-auto">
+      Have questions? We'd love to hear from you
+    </p>
+    <form class="space-y-6 glass-card p-8 rounded-2xl mx-auto max-w-2xl">
+      <div class="grid md:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-left text-gray-300 mb-2">Name</label>
+          <input type="text" placeholder="Your Name" class="w-full p-4 rounded-lg bg-white/5 border border-white/10 focus:border-premiumGold focus:outline-none text-white">
+        </div>
+        <div>
+          <label class="block text-left text-gray-300 mb-2">Email</label>
+          <input type="email" placeholder="Your Email" class="w-full p-4 rounded-lg bg-white/5 border border-white/10 focus:border-premiumGold focus:outline-none text-white">
+        </div>
+      </div>
+      <div>
+        <label class="block text-left text-gray-300 mb-2">Subject</label>
+        <input type="text" placeholder="Subject" class="w-full p-4 rounded-lg bg-white/5 border border-white/10 focus:border-premiumGold focus:outline-none text-white">
+      </div>
+      <div>
+        <label class="block text-left text-gray-300 mb-2">Message</label>
+        <textarea placeholder="Your Message" class="w-full p-4 h-32 rounded-lg bg-white/5 border border-white/10 focus:border-premiumGold focus:outline-none text-white"></textarea>
+      </div>
+      <button class="w-full bg-premiumGold py-4 rounded-lg text-charcoalBlack font-bold hover:bg-white hover:scale-105 transition transform animate-glowPulse">
+        <i class="fas fa-paper-plane mr-2"></i>Send Message
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- =================== PROFESSIONAL FOOTER =================== -->
+<footer class="bg-medicalGreen text-white">
+  <div class="max-w-7xl mx-auto px-6 py-16">
+    <div class="grid md:grid-cols-4 gap-10">
+      <!-- Column 1: About -->
+      <div>
+        <div class="flex items-center gap-3 mb-6">
+          <img src="{{ url_for('static', filename='logo.png') }}" class="w-12 h-12 rounded-lg">
+          <h3 class="text-2xl font-bold gradient-text">HealthLink</h3>
+        </div>
+        <p class="text-gray-300 text-sm mb-6">
+          A modern health-focused social platform connecting patients with verified medical professionals in a secure, intelligent environment.
+        </p>
+        <div class="flex gap-4">
+          <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-premiumGold hover:text-charcoalBlack transition">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-premiumGold hover:text-charcoalBlack transition">
+            <i class="fab fa-twitter"></i>
+          </a>
+          <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-premiumGold hover:text-charcoalBlack transition">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-premiumGold hover:text-charcoalBlack transition">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+        </div>
+      </div>
+      
+      <!-- Column 2: Quick Links -->
+      <div>
+        <h4 class="text-lg font-bold mb-6 text-premiumGold">Quick Links</h4>
+        <ul class="space-y-3">
+          <li><a href="#problem" class="text-gray-300 hover:text-premiumGold transition">About Us</a></li>
+          <li><a href="#features" class="text-gray-300 hover:text-premiumGold transition">Features</a></li>
+          <li><a href="#testimonials" class="text-gray-300 hover:text-premiumGold transition">Testimonials</a></li>
+          <li><a href="#faq" class="text-gray-300 hover:text-premiumGold transition">FAQ</a></li>
+          <li><a href="#contact" class="text-gray-300 hover:text-premiumGold transition">Contact</a></li>
+        </ul>
+      </div>
+      
+      <!-- Column 3: For Users -->
+      <div>
+        <h4 class="text-lg font-bold mb-6 text-premiumGold">For Users</h4>
+        <ul class="space-y-3">
+          <li><a href="#" class="text-gray-300 hover:text-premiumGold transition">Sign Up</a></li>
+          <li><a href="#" class="text-gray-300 hover:text-premiumGold transition">Login</a></li>
+          <li><a href="#" class="text-gray-300 hover:text-premiumGold transition">Find a Doctor</a></li>
+          <li><a href="#" class="text-gray-300 hover:text-premiumGold transition">Health Blog</a></li>
+          <li><a href="#" class="text-gray-300 hover:text-premiumGold transition">Community</a></li>
+        </ul>
+      </div>
+      
+      <!-- Column 4: Contact Info -->
+      <div>
+        <h4 class="text-lg font-bold mb-6 text-premiumGold">Contact Info</h4>
+        <ul class="space-y-4">
+          <li class="flex items-center gap-3">
+            <i class="fas fa-map-marker-alt text-premiumGold"></i>
+            <span class="text-gray-300">123 Health Street, Medical City, MC 12345</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <i class="fas fa-phone text-premiumGold"></i>
+            <span class="text-gray-300">+1 (555) 123-4567</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <i class="fas fa-envelope text-premiumGold"></i>
+            <span class="text-gray-300">support@healthlink.com</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <i class="fas fa-clock text-premiumGold"></i>
+            <span class="text-gray-300">24/7 Support Available</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Bottom Bar -->
+  <div class="border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-6 flex flex-col md:flex-row justify-between items-center gap-4">
+      <p class="text-gray-400 text-sm">© 2026 HealthLink. All rights reserved.</p>
+      <div class="flex gap-6">
+        <a href="#" class="text-gray-400 hover:text-premiumGold text-sm transition">Privacy Policy</a>
+        <a href="#" class="text-gray-400 hover:text-premiumGold text-sm transition">Terms of Service</a>
+        <a href="#" class="text-gray-400 hover:text-premiumGold text-sm transition">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- =================== PARTICLE JS BACKGROUND =================== -->
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+<script>
+  particlesJS("particles-js", {
+    "particles": {
+      "number": { "value": 80 },
+      "color": { "value": "#D4AF37" },
+      "shape": { "type": "circle" },
+      "opacity": { "value": 0.6 },
+      "size": { "value": 3 },
+      "line_linked": { "enable": true, "distance": 150, "color": "#D4AF37", "opacity": 0.4, "width": 1 },
+      "move": { "enable": true, "speed": 2 }
+    },
+    "interactivity": {
+      "events": {
+        "onhover": { "enable": true, "mode": "grab" },
+        "onclick": { "enable": true, "mode": "push" }
+      }
+    }
+  });
+</script>
+
+<!-- =================== VIDEO MODAL =================== -->
+<div id="videoModal" class="fixed inset-0 z-50 hidden">
+  <!-- Overlay backdrop -->
+  <div class="absolute inset-0 bg-black/90 backdrop-blur-sm" id="videoModalOverlay"></div>
+  
+  <!-- Modal content -->
+  <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-4xl px-4">
+    <div class="relative bg-gray-900 rounded-2xl overflow-hidden shadow-2xl border border-premiumGold/30">
+      <!-- Close button -->
+      <button id="closeVideoModal" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-black/50 hover:bg-premiumGold text-white hover:text-charcoalBlack flex items-center justify-center transition">
+        <i class="fas fa-times text-xl"></i>
+      </button>
+      
+      <!-- Video player -->
+      <video id="demoVideo" class="w-full" controls>
+        <source src="{{ url_for('static', filename='video/HealthLink AI_ Intelligent Health Connections_720p_caption.mp4') }}" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Video Modal Functionality
+  const watchDemoBtn = document.getElementById('watchDemoBtn');
+  const videoModal = document.getElementById('videoModal');
+  const closeVideoModal = document.getElementById('closeVideoModal');
+  const videoModalOverlay = document.getElementById('videoModalOverlay');
+  const demoVideo = document.getElementById('demoVideo');
+  
+  // Open modal when clicking Watch Demo button
+  watchDemoBtn.addEventListener('click', function() {
+    videoModal.classList.remove('hidden');
+    // Auto-play video when modal opens
+    demoVideo.play();
+  });
+  
+  // Close modal function
+  function closeModal() {
+    videoModal.classList.add('hidden');
+    // Pause video when closing
+    demoVideo.pause();
+    demoVideo.currentTime = 0;
+  }
+  
+  // Close on X button click
+  closeVideoModal.addEventListener('click', closeModal);
+  
+  // Close on overlay click
+  videoModalOverlay.addEventListener('click', closeModal);
+  
+  // Close on Escape key
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && !videoModal.classList.contains('hidden')) {
+      closeModal();
+    }
+  });
+</script>
+
+</body>
+</html>
